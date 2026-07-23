@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+namespace Framework.Core.Domain;
 
-namespace Framework.Core.Persistence
+public interface IUnitOfWork
 {
-    public interface IUnitOfWork
-    {
-        void Commit();
-    }
+    void BeginTransaction();
+
+    void Commit();
+
+    void Rollback();
 }

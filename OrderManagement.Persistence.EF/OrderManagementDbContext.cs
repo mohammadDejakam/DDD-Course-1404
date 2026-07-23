@@ -9,7 +9,7 @@ using OrderManagement.Domain.Aggregates.Order;
 
 namespace OrderManagement.Persistence.EF
 {
-    public class OrderManagementDbContext : ApplicationDbContext
+    public class OrderManagementDbContext : DbContext
     {
         public OrderManagementDbContext(DbContextOptions options) : base(options)
         {

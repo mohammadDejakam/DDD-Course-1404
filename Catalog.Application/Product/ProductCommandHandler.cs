@@ -1,15 +1,6 @@
-﻿using Catalog.Application.DataContract;
-using Catalog.Application.DataContract.Product;
-using Catalog.Domain;
+﻿using Catalog.Application.DataContract.Product;
 using Catalog.Domain.Product;
 using Catalog.Domain.ProductCategory;
-using Framework.Core;
-using Framework.Core.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Framework.Core.Bus;
 
 namespace Catalog.Application.Product

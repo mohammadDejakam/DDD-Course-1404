@@ -1,10 +1,4 @@
 ﻿using Catalog.Domain.ProductCategory;
-using Framework.Core.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Catalog.Persistence.EF.Repository
 {

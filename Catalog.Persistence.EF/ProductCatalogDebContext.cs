@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Persistence.EF
 {
-    public class ProductCatalogDbContext : ApplicationDbContext
+    public class ProductCatalogDbContext : DbContext
     {
         public ProductCatalogDbContext(DbContextOptions options) : base(options)
         {

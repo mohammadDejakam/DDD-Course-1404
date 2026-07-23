@@ -9,12 +9,14 @@ using Catalog.Domain.ProductCategory;
 using Catalog.Persistence.EF;
 using Catalog.Persistence.EF.Repository;
 using Framework.Core;
-using Framework.Core.Persistence;
 using Microsoft.EntityFrameworkCore;
 using MassTransit;
 using Framework.Bus.MassTransit;
 using Catalog.Domain.Contract;
 using Framework.Core.Bus;
+using Framework.Core.Domain;
+using Framework.Persistence.EF;
+using OrderManagement.Persistence;
 using Bus = Framework.Core.Bus.Bus;
 
 namespace Catalog.WebApi
@@ -38,11 +40,14 @@ namespace Catalog.WebApi
             builder.Services.AddScoped<IEventBus, MasstransitBus>();
             builder.Services.AddScoped<IProductRepository, ProductAggregateRepository>();
             builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
-            builder.Services.AddScoped<IUnitOfWork, ProductCatalogDbContext>();
-            builder.Services
-                 .AddDbContext<ProductCatalogDbContext>(opt => opt.UseSqlServer(builder.Configuration.GetConnectionString("default")))
-                // .AddDbContext<ProductCatalogDbContext>(opt => opt.UseInMemoryDatabase(nameof(ProductCatalogDbContext)))
-
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            
+            builder.Services.AddDbContext<OrderManagementDbContext>(options =>
+            {
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString(
+                        "OrderManagement"));
+            });
                 ;
             builder.Services.AddMassTransit(x =>
             {

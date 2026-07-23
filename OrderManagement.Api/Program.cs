@@ -1,12 +1,10 @@
-using Framework.Core.Persistence;
-using Framework.Core;
 using Framework.Core.Bus;
 using Microsoft.EntityFrameworkCore;
 using OrderManagement.Persistence.EF;
-using OrderManagement.Application;
 using OrderManagement.Persistence.EF.Repository;
 using MassTransit;
 using Framework.Core.Domain;
+using Framework.Persistence.EF;
 using OrderManagement.Application.Order.CreateOrderHandler;
 using Scrutor;
 using Bus = Framework.Core.Bus.Bus;
@@ -19,9 +17,12 @@ namespace OrderManagement.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services
-                .AddDbContext<OrderManagementDbContext>(opt =>
-                    opt.UseSqlServer(builder.Configuration.GetConnectionString("default")));
+            builder.Services.AddDbContext<OrderManagementDbContext>(options =>
+            {
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString(
+                        "OrderManagement"));
+            });
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
@@ -51,7 +52,7 @@ namespace OrderManagement.Api
             builder.Services.AddScoped<ICommandBus, Bus>();
             builder.Services.AddSingleton<IEventBus, Framework.Bus.MassTransit.MasstransitBus>();
 
-            builder.Services.AddScoped<IUnitOfWork, OrderManagementDbContext>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             builder.Services.AddMassTransit(x =>
             {
