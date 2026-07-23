@@ -23,7 +23,5 @@ public class DecreaseProductStockCommandHandler
 
         product.DecreaseStock(command.Quantity);
 
-
-        _productRepository.Update(product);
     }
 }

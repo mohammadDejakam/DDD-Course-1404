@@ -7,9 +7,5 @@ public interface IProductRepository
 
     void Save(Product product);
 
-
-    void Update(Product product);
-
-
     void Delete(Product product);
 }

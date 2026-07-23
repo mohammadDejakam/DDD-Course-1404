@@ -29,11 +29,5 @@ namespace OrderManagement.Persistence.EF.Repository
             _uow.Orders.Add(aggregate);
             _uow.SaveChanges();
         }
-
-        public void Update(Order aggregate)
-        {
-            _uow.Orders.Update(aggregate);
-            _uow.SaveChanges();
-        }
     }
 }

@@ -19,7 +19,6 @@ namespace OrderManagement.Application.Order.AddOrderItem
             {
                 order.AddOrderItem(item.ProductId, item.Quantity, item.UnitPrice);
             }
-            _orderRepository.Update(order);
         }
     }
 }

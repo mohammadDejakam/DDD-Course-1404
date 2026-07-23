@@ -23,7 +23,5 @@ public class ActivateProductCommandHandler
 
         product.Activate();
 
-
-        _productRepository.Update(product);
     }
 }

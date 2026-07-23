@@ -17,7 +17,5 @@ public class RemoveItemsFromOrderCommandHandler : ICommandHandler<RemoveItemsFro
         var order = _orderRepository.Get(command.OrderId);
 
         order.RemoveItems(command.ItemsId.ToArray());
-
-        _orderRepository.Update(order);
     }
 }

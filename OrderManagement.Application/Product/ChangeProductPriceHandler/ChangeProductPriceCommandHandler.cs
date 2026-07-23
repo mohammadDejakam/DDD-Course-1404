@@ -26,8 +26,5 @@ public class ChangeProductPriceCommandHandler
             new Money(
                 command.Price,
                 command.Currency));
-
-
-        _productRepository.Update(product);
     }
 }

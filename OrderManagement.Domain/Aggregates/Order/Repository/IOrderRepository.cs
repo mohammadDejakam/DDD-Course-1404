@@ -5,7 +5,5 @@
         Order Get(Guid id);
 
         void Save(Order aggregate);
-
-        void Update(Order aggregate);
     }
 }
