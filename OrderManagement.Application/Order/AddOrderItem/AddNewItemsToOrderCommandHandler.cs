@@ -1,7 +1,7 @@
 ﻿using Framework.Core.Bus;
 using OrderManagement.Domain.Aggregates.Order.Repository;
 
-namespace OrderManagement.Application.AddOrderItem
+namespace OrderManagement.Application.Order.AddOrderItem
 {
     public class AddNewItemsToOrderCommandHandler : ICommandHandler<AddNewItemsToOrderCommand>
     {

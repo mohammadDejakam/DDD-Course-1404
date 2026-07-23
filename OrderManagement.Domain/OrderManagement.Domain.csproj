@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Aggregates\" />
+    <Folder Include="Aggregates\Customer\Exception\" />
   </ItemGroup>
 
 </Project>

@@ -1,33 +1,78 @@
 ﻿using Framework.Domain;
 
-namespace OrderManagement.Domain.Aggregates.Order
+namespace OrderManagement.Domain.Aggregates.Order;
+
+public class OrderItem : Entity<Guid>
 {
-    public class OrderItem : Entity<Guid>
+    private OrderItem()
     {
-        private OrderItem()
-        {
-        }
+    }
 
-        private OrderItem(Guid id) : base(id)
-        {
-        }
+    private OrderItem(
+        Guid id,
+        Guid orderId,
+        Guid productId,
+        int quantity,
+        decimal unitPrice) : base(id)
+    {
+        if (quantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantity));
 
-        public static OrderItem CreateOrderItem(Guid id, Guid orderId, Guid productId, int quantity, decimal price)
-        {
-            var orerItem = new OrderItem(id);
-            //  orerItem.OrderId = orderId;
-            orerItem.ProductId = productId;
-            orerItem.Quantity = quantity;
-            orerItem.Price = price;
-            return orerItem;
-        }
+        if (unitPrice < 0)
+            throw new ArgumentOutOfRangeException(nameof(unitPrice));
 
-        public Guid ProductId { get; private set; }
+        OrderId = orderId;
+        ProductId = productId;
+        Quantity = quantity;
+        UnitPrice = unitPrice;
+    }
 
-        //public Guid OrderId { get; private set; }
-        //public OrderAggregate Order { get; private set; }
-        public int Quantity { get; private set; }
+    public Guid OrderId { get; private set; }
 
-        public decimal Price { get; private set; }
+    public Guid ProductId { get; private set; }
+
+    public int Quantity { get; private set; }
+
+    public decimal UnitPrice { get; private set; }
+
+    public decimal TotalPrice => Quantity * UnitPrice;
+
+    public static OrderItem CreateOrderItem(
+        Guid id,
+        Guid orderId,
+        Guid productId,
+        int quantity,
+        decimal unitPrice)
+    {
+        return new OrderItem(
+            id,
+            orderId,
+            productId,
+            quantity,
+            unitPrice);
+    }
+
+    public void IncreaseQuantity(int quantity)
+    {
+        if (quantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantity));
+
+        Quantity += quantity;
+    }
+
+    public void ChangeQuantity(int quantity)
+    {
+        if (quantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantity));
+
+        Quantity = quantity;
+    }
+
+    public void ChangeUnitPrice(decimal unitPrice)
+    {
+        if (unitPrice < 0)
+            throw new ArgumentOutOfRangeException(nameof(unitPrice));
+
+        UnitPrice = unitPrice;
     }
 }

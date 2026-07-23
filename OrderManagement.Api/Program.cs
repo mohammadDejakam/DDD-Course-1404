@@ -7,7 +7,7 @@ using OrderManagement.Application;
 using OrderManagement.Persistence.EF.Repository;
 using MassTransit;
 using Framework.Core.Domain;
-using OrderManagement.Application.CreateOrderHandler;
+using OrderManagement.Application.Order.CreateOrderHandler;
 using Scrutor;
 using Bus = Framework.Core.Bus.Bus;
 

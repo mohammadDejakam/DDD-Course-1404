@@ -1,6 +1,6 @@
 using Framework.Core.Bus;
 
-namespace OrderManagement.Application.RemoveOrderItemHandler;
+namespace OrderManagement.Application.Order.RemoveOrderItemHandler;
 
 public class RemoveItemsFromOrderCommand : ICommand
 {

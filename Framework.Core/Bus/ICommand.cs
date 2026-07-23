@@ -2,7 +2,6 @@
 {
     public interface ICommand
     {
-        CommandValidationResult Validate();
     }
 
 

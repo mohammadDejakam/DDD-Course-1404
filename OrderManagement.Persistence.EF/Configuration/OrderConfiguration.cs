@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OrderManagement.Domain.Aggregates.Order;
 
-namespace OrderManagement.Persistence.EF.Mapping
+namespace OrderManagement.Persistence.EF.Configuration
 {
     internal class OrderAggregateMapping : IEntityTypeConfiguration<Order>
     {
@@ -11,8 +11,14 @@ namespace OrderManagement.Persistence.EF.Mapping
             builder.ToTable("Orders").HasKey(p => p.Id);
             builder.Property(p => p.Id).ValueGeneratedNever();
             builder.Property(p => p.OrderDate);
-            builder.Property(p => p.TotalPrice);
-            builder.Property(p => p.CustomerId);
+            builder.OwnsOne(o => o.TotalPrice, money =>
+            {
+                money.Property(m => m.Amount)
+                    .HasColumnName("TotalPriceAmount");
+
+                money.Property(m => m.Currency)
+                    .HasColumnName("TotalPriceCurrency");
+            });         builder.Property(p => p.CustomerId);
 
             builder.OwnsMany(x => x.OrderItems, oi =>
             {
@@ -26,14 +32,6 @@ namespace OrderManagement.Persistence.EF.Mapping
 
             builder.Metadata.FindNavigation(nameof(Order.OrderItems))
              .SetPropertyAccessMode(PropertyAccessMode.Field);
-            //builder.HasMany(p => p.OrderItems)
-            //    .WithOne(x => x.Order)
-            //    .HasForeignKey(x => x.OrderId)
-            //    .OnDelete(DeleteBehavior.Cascade)
-            //    .OnDelete(DeleteBehavior.Cascade)
-            //    .Metadata
-            //    .PrincipalToDependent
-            //    .SetPropertyAccessMode(PropertyAccessMode.Field);
         }
     }
 }

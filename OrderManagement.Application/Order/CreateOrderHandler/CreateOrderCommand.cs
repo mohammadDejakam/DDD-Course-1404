@@ -1,7 +1,7 @@
 ﻿using Framework.Core.Bus;
 using OrderManagement.Domain.Contract.Dto;
 
-namespace OrderManagement.Application.CreateOrderHandler
+namespace OrderManagement.Application.Order.CreateOrderHandler
 {
     public class CreateOrderCommand : ICommand
     {

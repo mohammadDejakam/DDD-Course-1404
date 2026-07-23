@@ -1,7 +1,7 @@
 using Framework.Core.Bus;
 using OrderManagement.Domain.Aggregates.Order.Repository;
 
-namespace OrderManagement.Application.RemoveOrderItemHandler;
+namespace OrderManagement.Application.Order.RemoveOrderItemHandler;
 
 public class RemoveItemsFromOrderCommandHandler : ICommandHandler<RemoveItemsFromOrderCommand>
 {
@@ -16,7 +16,7 @@ public class RemoveItemsFromOrderCommandHandler : ICommandHandler<RemoveItemsFro
     {
         var order = _orderRepository.Get(command.OrderId);
 
-        order.RemoveItem(command.ItemsId.ToArray());
+        order.RemoveItems(command.ItemsId.ToArray());
 
         _orderRepository.Update(order);
     }

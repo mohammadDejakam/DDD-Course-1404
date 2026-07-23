@@ -1,9 +1,8 @@
 ﻿using Framework.Core.Bus;
 using Framework.Core.Domain;
-using OrderManagement.Domain.Aggregates.Order;
 using OrderManagement.Domain.Aggregates.Order.Repository;
 
-namespace OrderManagement.Application.CreateOrderHandler
+namespace OrderManagement.Application.Order.CreateOrderHandler
 {
     public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand>
     {
@@ -18,7 +17,7 @@ namespace OrderManagement.Application.CreateOrderHandler
 
         public void Handle(CreateOrderCommand command)
         {
-            var order = Order.CreateOrder(_guidProvider.NewGuid(), command.CustomerId, command.Items);
+            var order = Domain.Aggregates.Order.Order.CreateOrder(_guidProvider.NewGuid(), command.CustomerId, command.Items);
 
             _orderRepository.Save(order);
         }

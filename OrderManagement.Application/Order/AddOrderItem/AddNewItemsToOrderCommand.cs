@@ -1,7 +1,7 @@
 using Framework.Core.Bus;
 using OrderManagement.Domain.Contract.Dto;
 
-namespace OrderManagement.Application.AddOrderItem;
+namespace OrderManagement.Application.Order.AddOrderItem;
 
 public class AddNewItemsToOrderCommand : ICommand
 {

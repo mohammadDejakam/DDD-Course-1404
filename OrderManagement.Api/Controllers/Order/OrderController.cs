@@ -1,12 +1,10 @@
-using Framework.Core;
 using Framework.Core.Bus;
 using Microsoft.AspNetCore.Mvc;
-using OrderManagement.Application;
-using OrderManagement.Application.AddOrderItem;
-using OrderManagement.Application.CreateOrderHandler;
-using OrderManagement.Application.RemoveOrderItemHandler;
+using OrderManagement.Application.Order.AddOrderItem;
+using OrderManagement.Application.Order.CreateOrderHandler;
+using OrderManagement.Application.Order.RemoveOrderItemHandler;
 
-namespace OrderManagement.Api.Controllers
+namespace OrderManagement.Api.Controllers.Order
 {
     [ApiController]
     [Route("[controller]")]
